@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explicador Visual - Sistema Educacional com IA</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #statusUser {
+            margin: 10px 0;
+            font-size: 16px;
+            color: #666;
+        }
+        #botoesAuth, #botoesApp {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        #botoesApp {
+            display: none;
+        }
+        .botao-auth {
+            padding: 10px 20px;
+            background: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .botao-auth:hover {
+            background: #1565c0;
+        }
+        .botao-logout {
+            background: #e53935;
+        }
+        .botao-logout:hover {
+            background: #c62828;
+        }
+        .botao-historico {
+            background: #43a047;
+        }
+        .botao-historico:hover {
+            background: #388e3c;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="barra-navegacao">
+        <div class="logo">EXPLICADOR VISUAL</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Sobre</a>
+            <a href="#">Contactos</a>
+        </nav>
+    </header>
+
+    <!-- SECAO DE AUTENTICACAO -->
+    <section class="auth-section">
+        <h3>Bem-vindo ao Explicador Visual</h3>
+        <div id="statusUser">Não autenticado</div>
+        
+        <div id="botoesAuth">
+            <button class="botao-auth" onclick="registrar()">Criar Conta</button>
+            <button class="botao-auth" onclick="login()">Fazer Login</button>
+        </div>
+        
+        <div id="botoesApp">
+            <button class="botao-auth botao-historico" onclick="verHistorico()">Ver Histórico</button>
+            <button class="botao-auth botao-logout" onclick="logout()">Logout</button>
+        </div>
+    </section>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Aprende com Explicações Visuais e Animadas</h1>
+            <p>Escreva uma pergunta e receba uma explicação educativa
+                através de ilustrações, animações e narração.
+            </p>
+
+            <input type="text" id="inputQuestao" placeholder="Escreva aqui a sua pergunta...">
+            <button class="botao-gerar" onclick="explicar()">Gerar explicação</button>
+        </div>
+
+        <div class="imagem">
+            <img src="../midia/Jovem-estudante-sorrindo-e-com-livros-na-mão.jpg" alt="Imagem Estudante">
+        </div>
+    </section>
+
+    <section class="resultado1 resultado2" id="result">
+        <h2>Explicação Visual</h2>
+
+        <div class="video" id="videoArea">
+            <video id="expVideo" controls style="max-width:100%;height:auto;display:none;"></video>
+        </div>
+
+        <div class="text">
+            <p id="explanacao-texto"></p>
+        </div>
+
+        <div class="caixa-audio">
+            <audio id="narracao" controls></audio>
+        </div>
+
+        <div id="progress" style="margin-top:12px;color:#333"></div>
+    </section>
+
+<script src="script.js" defer></script>
+</body>
+</html>
